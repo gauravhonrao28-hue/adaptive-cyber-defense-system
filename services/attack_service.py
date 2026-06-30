@@ -16,6 +16,11 @@ from database.statistics import (
     update_threat
 )
 
+from database.attack_logger import (
+    save_attack_to_db,
+    save_block_to_db
+)
+
 
 class AttackService:
 
@@ -34,6 +39,10 @@ class AttackService:
             update_threat(
                 "CRITICAL"
             )
+
+            # Save to Database
+            save_attack_to_db(ip, "BLACKLISTED", 100)
+            save_block_to_db(ip)
 
             return {
 
@@ -97,9 +106,13 @@ class AttackService:
             level
         )
 
-        if level == "CRITICAL":
+        # Save to Database
+        save_attack_to_db(ip, attack_type, risk)
+
+        if level == "CRITICAL" or risk >= 70:
 
             increment_block()
+            save_block_to_db(ip)
 
         return {
 
