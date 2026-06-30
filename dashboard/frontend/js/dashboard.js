@@ -29,7 +29,7 @@ async function updateDashboard(){
 
 const response =
 await fetch(
-"http://localhost:8000/stats"
+"https://cyber-defense-system.onrender.com/stats"
 );
 
 const data =
